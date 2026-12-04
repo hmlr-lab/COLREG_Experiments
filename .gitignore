@@ -11,3 +11,4 @@ PyGol-runner/PyGol_Files/build/
 prolog/generated/*
 prolog2-runner/target/
 */__pycache__/*
+*noise_report*.md

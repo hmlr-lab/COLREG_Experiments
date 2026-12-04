@@ -8,7 +8,7 @@ use std::collections::HashSet;
 use std::fs::File;
 use std::io::Write;
 
-use prolog2::{Config, Examples, ParallelConfig, app::App};
+use prolog2::{Config, Examples, ParallelConfig, ResolutionConfig, app::App};
 use situation::Situation;
 
 use crate::{examples::gen_examples, generate_prolog::generate_prolog};
@@ -173,6 +173,7 @@ fn run_learner(
     (MIN_CLAUSE..=MAX_CLAUSE).find_map(|max_clause| {
         build_app(pred, max_clause, final_h, learnt_preds)
             .examples(examples.clone())
+            .unwrap()
             .run_parallel()
     })
 }
@@ -180,18 +181,20 @@ fn run_learner(
 /// Build an app for `pred` with the previously learnt hypothesis loaded and its
 /// predicates available as body predicates
 fn build_app(pred: &str, max_clause: usize, final_h: &str, learnt_preds: &HashSet<String>) -> App {
-    let mut app = App::from_setup_json(format!("setup/{pred}.json"))
+    let mut app = App::from_config_json(format!("setup/{pred}.json"))
         .unwrap()
-        .config(Config {
+        .resolution(|_| ResolutionConfig {
             max_depth: 7,
             max_clause,
             debug: false,
             protect_h_preds: true,
         })
-        .parallel(ParallelConfig {
+        .parallel(|_| ParallelConfig {
             reduce: true,
             sort_by_literals: true,
             final_h_count: 5,
+            neg_noise: 0,
+            pos_noise: 0,
         });
     if !final_h.is_empty() {
         app = app.load_code(final_h).unwrap();
