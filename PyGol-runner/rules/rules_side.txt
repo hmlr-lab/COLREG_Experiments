@@ -7,8 +7,9 @@ cpa_side(A,B,port):-close_quarters(A,B),dcpa_lt(A,B,close),tcpa_ge(A,B,medium).
 cpa_side(A,B,port):-dcpa_lt(A,B,close),range(B,A,very_near),tcpa_ge(A,B,short).
 cpa_side(A,B,port):-dcpa_lt(A,B,close),tcpa_le(A,B,imminent),encounter_and_conduct(A,B,rule13_overtaking,rule16_giveway).
 cpa_side(A,B,port):-dcpa_lt(A,B,safe),range_gt(A,B,near).
-cpa_side(A,B,starboard):-arc_overtaking(A,B),close_quarters_developing(A,B),forward(A,B).
+cpa_side(A,B,starboard):-ahead(A,B),arc_overtaking(A,B),close_quarters_developing(A,B).
 cpa_side(A,B,starboard):-arc_overtaking(B,A),close_quarters(A,B),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_must_act).
+cpa_side(A,B,starboard):-astern(A,B),close_quarters(A,B),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_may_act).
 cpa_side(A,B,starboard):-close_quarters(A,B),dcpa_ge(A,B,critical),tcpa_ge(A,B,medium).
 cpa_side(A,B,starboard):-close_quarters(A,B),range(B,A,very_near),encounter_and_conduct(A,B,rule13_overtaking,rule16_giveway).
 cpa_side(A,B,starboard):-tcpa_closing(A,B),tcpa_ge(A,B,long).

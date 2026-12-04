@@ -277,15 +277,19 @@ tcpa(vessel_21,agent_21,imminent).
 port_forward(X,Y)      :- sector(X,Y,port_bow_forward).
 port_forward(X,Y)      :- sector(X,Y,port_bow_broad).
 port_forward(X,Y)      :- sector(X,Y,port_beam_forward).
+port_beam(X,Y)         :- sector(X,Y,port_beam).
 port_aft(X,Y)          :- sector(X,Y,port_beam_aft).
 port_aft(X,Y)          :- sector(X,Y,port_quarter_broad).
 port_aft(X,Y)          :- sector(X,Y,port_quarter_aft).
+ahead(X,Y)             :- sector(X,Y,ahead).
 starboard_forward(X,Y) :- sector(X,Y,starboard_bow_forward).
 starboard_forward(X,Y) :- sector(X,Y,starboard_bow_broad).
 starboard_forward(X,Y) :- sector(X,Y,starboard_beam_forward).
+starboard_beam(X,Y)    :- sector(X,Y,starboard_beam).
 starboard_aft(X,Y)     :- sector(X,Y,starboard_beam_aft).
 starboard_aft(X,Y)     :- sector(X,Y,starboard_quarter_broad).
 starboard_aft(X,Y)     :- sector(X,Y,starboard_quarter_aft).
+astern(X,Y)            :- sector(X,Y,astern).
 
 port(X,Y)      :- port_forward(X,Y).
 port(X,Y)      :- port_aft(X,Y).

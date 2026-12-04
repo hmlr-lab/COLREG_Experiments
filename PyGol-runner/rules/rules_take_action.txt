@@ -1,7 +1,7 @@
-take_action(A):-arc_overtaking(B,A),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_may_act).
 take_action(A):-arc_overtaking(B,A),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_must_act).
 take_action(A):-arc_overtaking(B,A),port(A,B),duty(A,B,rule17_standon).
 take_action(A):-arc_overtaking(B,A),starboard(A,B),duty(A,B,rule17_standon).
+take_action(A):-astern(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_may_act).
 take_action(A):-close_quarters(A,B),duty(A,B,rule17_standon),encounter(A,B,rule15_crossing).
 take_action(A):-close_quarters_developing(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule15_crossing,rule17_standon_may_act).
 take_action(A):-duty(A,B,rule16_giveway).

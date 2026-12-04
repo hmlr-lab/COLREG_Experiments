@@ -1,17 +1,17 @@
 % Rules for take_action
-take_action(A):-arc_overtaking(B,A),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_may_act).
 take_action(A):-arc_overtaking(B,A),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_must_act).
 take_action(A):-arc_overtaking(B,A),port(A,B),duty(A,B,rule17_standon).
 take_action(A):-arc_overtaking(B,A),starboard(A,B),duty(A,B,rule17_standon).
+take_action(A):-astern(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_may_act).
 take_action(A):-close_quarters(A,B),duty(A,B,rule17_standon),encounter(A,B,rule15_crossing).
 take_action(A):-close_quarters_developing(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule15_crossing,rule17_standon_may_act).
 take_action(A):-duty(A,B,rule16_giveway).
 
 % Rules for turning_magnitude
 turn(A,large):-close_quarters(A,B).
-turn(A,moderate):-arc_overtaking(A,B),close_quarters_developing(A,B),dcpa_ge(A,B,critical).
-turn(A,moderate):-arc_overtaking(B,A),close_quarters(A,B),dcpa_ge(A,B,critical).
-turn(A,moderate):-arc_overtaking(B,A),close_quarters_developing(A,B),dcpa_ge(A,B,critical).
+turn(A,moderate):-ahead(A,B),arc_overtaking(A,B),close_quarters_developing(A,B).
+turn(A,moderate):-arc_overtaking(B,A),astern(A,B),duty(A,B,rule17_standon).
+turn(A,moderate):-arc_overtaking(B,A),close_quarters(A,B),duty(A,B,rule17_standon).
 turn(A,moderate):-close_quarters(A,B),duty(A,B,rule17_standon),encounter(A,B,rule15_crossing).
 turn(A,moderate):-close_quarters_developing(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule15_crossing,rule17_standon_maintain).
 turn(A,moderate):-close_quarters_developing(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule15_crossing,rule17_standon_may_act).
@@ -38,8 +38,9 @@ cpa_side(A,B,port):-close_quarters(A,B),dcpa_lt(A,B,close),tcpa_ge(A,B,medium).
 cpa_side(A,B,port):-dcpa_lt(A,B,close),range(B,A,very_near),tcpa_ge(A,B,short).
 cpa_side(A,B,port):-dcpa_lt(A,B,close),tcpa_le(A,B,imminent),encounter_and_conduct(A,B,rule13_overtaking,rule16_giveway).
 cpa_side(A,B,port):-dcpa_lt(A,B,safe),range_gt(A,B,near).
-cpa_side(A,B,starboard):-arc_overtaking(A,B),close_quarters_developing(A,B),forward(A,B).
+cpa_side(A,B,starboard):-ahead(A,B),arc_overtaking(A,B),close_quarters_developing(A,B).
 cpa_side(A,B,starboard):-arc_overtaking(B,A),close_quarters(A,B),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_must_act).
+cpa_side(A,B,starboard):-astern(A,B),close_quarters(A,B),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_may_act).
 cpa_side(A,B,starboard):-close_quarters(A,B),dcpa_ge(A,B,critical),tcpa_ge(A,B,medium).
 cpa_side(A,B,starboard):-close_quarters(A,B),range(B,A,very_near),encounter_and_conduct(A,B,rule13_overtaking,rule16_giveway).
 cpa_side(A,B,starboard):-tcpa_closing(A,B),tcpa_ge(A,B,long).

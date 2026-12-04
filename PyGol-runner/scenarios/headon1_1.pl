@@ -1,8 +1,8 @@
-sector(agent,cruiseliner1,ahead).
-range(agent,cruiseliner1,very_far).
-dcpa(agent,cruiseliner1,critical).
-tcpa(agent,cruiseliner1,long).
-sector(cruiseliner1,agent,ahead).
-range(cruiseliner1,agent,very_far).
-dcpa(cruiseliner1,agent,critical).
-tcpa(cruiseliner1,agent,long).
+sector(agent,vessel1,ahead).
+range(agent,vessel1,very_far).
+dcpa(agent,vessel1,critical).
+tcpa(agent,vessel1,long).
+sector(vessel1,agent,ahead).
+range(vessel1,agent,very_far).
+dcpa(vessel1,agent,critical).
+tcpa(vessel1,agent,long).
