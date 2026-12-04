@@ -1,4 +1,8 @@
 :- style_check(-discontiguous).
+:- multifile user:message_hook/3.
+:- dynamic user:message_hook/3.
+
+user:message_hook(redefined_procedure(_, _), warning, _) :- !.
 :- set_prolog_flag(verbose, silent).
 
 :- abolish(port_forward/2).
@@ -78,6 +82,22 @@
 :- dynamic greater_than/2.
 :- dynamic greater_or_equal/2.
 :- dynamic less_and_adjacent/2. 
+:- dynamic port_beam/2.
+:- dynamic starboard_beam/2.
+:- dynamic ahead/2.
+:- dynamic astern/2.
+:- dynamic range_gt/3.
+:- dynamic range_ge/3.
+:- dynamic range_lt/3.
+:- dynamic range_le/3.
+:- dynamic dcpa_gt/3.
+:- dynamic dcpa_ge/3.
+:- dynamic dcpa_lt/3.
+:- dynamic dcpa_le/3.
+:- dynamic tcpa_gt/3.
+:- dynamic tcpa_ge/3.
+:- dynamic tcpa_lt/3.
+:- dynamic tcpa_le/3.
 
 
 :- discontiguous less_and_adjacent/2.
