@@ -55,7 +55,7 @@ mode_declarations = [
     # Recursive predicates
     "modeb(*, encounter(A,B,R)).",
     "modeb(*, encounter_and_conduct(A,B,R,D)).",
-    #"modeb(*, conduct(A,B,R,D)).",
+    "modeb(*, duty(A,B,D)).",
     
     #"modeb(*, less_than(R1,R2)).",
     #"modeb(*, greater_than(R1,R2)).",
@@ -922,7 +922,11 @@ def learn_rules_muti_label(facts, pos_example,neg_example, bk_path, print_hs=Tru
     print("Found cpa_side in positive examples:", found)
     if found:
         list_1 = Train_P['cpa_side(agent_17,vessel_17,starboard).']
+
+        print("Train_P['cpa_side(agent_17,vessel_17,starboard).']:", P['cpa_side(agent_17,vessel_17,starboard).'])
+        print("Train_N[cpa_side(agent_19,vessel_19,starboard).]:", N['cpa_side(agent_19,vessel_19,starboard).'])
         print("Train_P['cpa_side(agent_17,vessel_17,starboard).']:", list_1)
+        
         for i, j in Train_N.items():
             if "starboard" in str(i):
                 result = all(item in j for item in list_1)
