@@ -72,14 +72,14 @@ turn(agent,B): TRUE
   turn(agent,moderate).
 
 avoid(agent,B,C): TRUE
-  avoid(agent,cruiseliner1,imminent_close).
-  avoid(agent,cruiseliner1,no_risk).
+  avoid(agent,vessel1,imminent_close).
+  avoid(agent,vessel1,no_risk).
 
 resume(agent,B,C): TRUE
-  resume(agent,cruiseliner1,no_risk).
+  resume(agent,vessel1,no_risk).
 
 cpa_side(agent,B,C): TRUE
-  cpa_side(agent,cruiseliner1,port).
+  cpa_side(agent,vessel1,port).
 
 ========================================================================
 Scenario: crossing2_1.pl
@@ -153,15 +153,15 @@ turn(agent,B): TRUE
   turn(agent,moderate).
 
 avoid(agent,B,C): TRUE
-  avoid(agent,cruiseliner1,imminent_close).
-  avoid(agent,cruiseliner1,no_risk).
-  avoid(agent,cruiseliner1,short_close).
+  avoid(agent,vessel1,imminent_close).
+  avoid(agent,vessel1,no_risk).
+  avoid(agent,vessel1,short_close).
 
 resume(agent,B,C): TRUE
-  resume(agent,cruiseliner1,no_risk).
+  resume(agent,vessel1,no_risk).
 
 cpa_side(agent,B,C): TRUE
-  cpa_side(agent,cruiseliner1,port).
+  cpa_side(agent,vessel1,port).
 
 ========================================================================
 Scenario: headon1_1.pl
@@ -173,14 +173,14 @@ turn(agent,B): TRUE
   turn(agent,small).
 
 avoid(agent,B,C): TRUE
-  avoid(agent,cruiseliner1,no_risk).
+  avoid(agent,vessel1,no_risk).
 
 resume(agent,B,C): TRUE
-  resume(agent,cruiseliner1,no_risk).
+  resume(agent,vessel1,no_risk).
 
 cpa_side(agent,B,C): TRUE
-  cpa_side(agent,cruiseliner1,port).
-  cpa_side(agent,cruiseliner1,starboard).
+  cpa_side(agent,vessel1,port).
+  cpa_side(agent,vessel1,starboard).
 
 ========================================================================
 Scenario: headon1_2.pl
@@ -233,14 +233,14 @@ turn(agent,B): TRUE
   turn(agent,moderate).
 
 avoid(agent,B,C): TRUE
-  avoid(agent,cruiseliner1,imminent_close).
-  avoid(agent,cruiseliner1,no_risk).
+  avoid(agent,vessel1,imminent_close).
+  avoid(agent,vessel1,no_risk).
 
 resume(agent,B,C): TRUE
-  resume(agent,cruiseliner1,no_risk).
+  resume(agent,vessel1,no_risk).
 
 cpa_side(agent,B,C): TRUE
-  cpa_side(agent,cruiseliner1,port).
+  cpa_side(agent,vessel1,port).
 
 ========================================================================
 Scenario: overtaking1_1.pl
@@ -317,15 +317,15 @@ turn(agent,B): TRUE
   turn(agent,moderate).
 
 avoid(agent,B,C): TRUE
-  avoid(agent,cruiseliner1,imminent_close).
-  avoid(agent,cruiseliner1,no_risk).
+  avoid(agent,vessel1,imminent_close).
+  avoid(agent,vessel1,no_risk).
 
 resume(agent,B,C): TRUE
-  resume(agent,cruiseliner1,no_risk).
+  resume(agent,vessel1,no_risk).
 
 cpa_side(agent,B,C): TRUE
-  cpa_side(agent,cruiseliner1,port).
-  cpa_side(agent,cruiseliner1,starboard).
+  cpa_side(agent,vessel1,port).
+  cpa_side(agent,vessel1,starboard).
 
 ========================================================================
 Scenario: overtaking2_1.pl
@@ -365,7 +365,8 @@ avoid(agent,B,C): TRUE
 resume(agent,B,C): TRUE
   resume(agent,vessel1,no_risk).
 
-cpa_side(agent,B,C): FALSE
+cpa_side(agent,B,C): TRUE
+  cpa_side(agent,vessel1,starboard).
 
 ========================================================================
 Scenario: overtaking2_3.pl

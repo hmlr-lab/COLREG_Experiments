@@ -1,10 +1,10 @@
 turn(A,large):-close_quarters(A,B).
+turn(A,moderate):-aft(A,B),arc_overtaking(B,A),port(A,B).
+turn(A,moderate):-aft(A,B),astern(A,B),duty(A,B,rule17_standon).
 turn(A,moderate):-ahead(A,B),arc_overtaking(A,B),close_quarters_developing(A,B).
-turn(A,moderate):-arc_overtaking(B,A),astern(A,B),duty(A,B,rule17_standon).
-turn(A,moderate):-arc_overtaking(B,A),close_quarters(A,B),duty(A,B,rule17_standon).
 turn(A,moderate):-close_quarters(A,B),duty(A,B,rule17_standon),encounter(A,B,rule15_crossing).
 turn(A,moderate):-close_quarters_developing(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule15_crossing,rule17_standon_maintain).
 turn(A,moderate):-close_quarters_developing(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule15_crossing,rule17_standon_may_act).
 turn(A,moderate):-duty(A,B,rule16_giveway).
-turn(A,moderate):-port_forward(A,B),dcpa_ge(A,B,critical),range(A,B,very_far).
+turn(A,moderate):-forward(A,B),port(A,B),range(A,B,very_far).
 turn(A,small):-range_gt(A,B,far).

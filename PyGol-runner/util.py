@@ -544,7 +544,7 @@ def read_modes(file_path, strip_empty=True):
         else:
             return [line.rstrip("\n") for line in f]
         
-def learn_rules(facts, pos_example,neg_example, bk_path, print_hs=True, print_h=True, seed_value=42):
+def learn_rules(facts, pos_example,neg_example, bk_path, print_hs=True, print_h=True, seed_value=42, reduction=True):
     Hypothesis = []
     Hypothesis_space = []
     P, N = pygol.bottom_clause_generation(file=facts,  
@@ -576,20 +576,25 @@ def learn_rules(facts, pos_example,neg_example, bk_path, print_hs=True, print_h=
     # for i, j in N_inter.items():
     #         print(i,j)
 
-    P1 = prune_bottom_clauses_from_file(
-            bk_file=bk_path,
-            bottom_clauses=P_inter,
-            verbose=False,  explicit_constraints=  constraints      # set True to see why each literal was removed/kept
-            )
+    if reduction:
+    
+        P1 = prune_bottom_clauses_from_file(
+                bk_file=bk_path,
+                bottom_clauses=P_inter,
+                verbose=False,  explicit_constraints=  constraints      # set True to see why each literal was removed/kept
+                )
 
-    N1 = prune_bottom_clauses_from_file(
-            bk_file=bk_path,
-            bottom_clauses=N_inter,
-            verbose=False,  explicit_constraints=  constraints      # set True to see why each literal was removed/kept
-            )
+        N1 = prune_bottom_clauses_from_file(
+                bk_file=bk_path,
+                bottom_clauses=N_inter,
+                verbose=False,  explicit_constraints=  constraints      # set True to see why each literal was removed/kept
+                )
 
-    Train_P = {i:j for i,j in P1.items()}
-    Train_N = {i:j for i,j in N1.items()}
+        Train_P = {i:j for i,j in P1.items()}
+        Train_N = {i:j for i,j in N1.items()}
+    else:
+        Train_P = {i:j for i,j in P_inter.items()}
+        Train_N = {i:j for i,j in N_inter.items()}
 
 
 
@@ -876,7 +881,7 @@ def extract_lines_by_predicate(file_path, predicate):
 
 
 
-def learn_rules_muti_label(facts, pos_example,neg_example, bk_path, print_hs=True, print_h=True, seed_value=42, label_literal = 2, max_literals=3):
+def learn_rules_muti_label(facts, pos_example,neg_example, bk_path, print_hs=True, print_h=True, seed_value=42, label_literal = 2, max_literals=3, reduction=True):
     Hypothesis = []
     Hypothesis_space = []
     P, N = pygol.bottom_clause_generation(file=facts,  
@@ -904,22 +909,25 @@ def learn_rules_muti_label(facts, pos_example,neg_example, bk_path, print_hs=Tru
 
 
 
-    
+    if reduction:
 
-    P1 = prune_bottom_clauses_from_file(
-            bk_file=bk_path,
-            bottom_clauses=P_inter,
-            verbose=False,  explicit_constraints=  constraints      # set True to see why each literal was removed/kept
-            )
+        P1 = prune_bottom_clauses_from_file(
+                bk_file=bk_path,
+                bottom_clauses=P_inter,
+                verbose=False,  explicit_constraints=  constraints      # set True to see why each literal was removed/kept
+                )
 
-    N1 = prune_bottom_clauses_from_file(
-            bk_file=bk_path,
-            bottom_clauses=N_inter,
-            verbose=False,  explicit_constraints=  constraints      # set True to see why each literal was removed/kept
-            )
+        N1 = prune_bottom_clauses_from_file(
+                bk_file=bk_path,
+                bottom_clauses=N_inter,
+                verbose=False,  explicit_constraints=  constraints      # set True to see why each literal was removed/kept
+                )
 
-    Train_P = {i:j for i,j in P1.items()}
-    Train_N = {i:j for i,j in N1.items()}
+        Train_P = {i:j for i,j in P1.items()}
+        Train_N = {i:j for i,j in N1.items()}
+    else:
+        Train_P = {i:j for i,j in P_inter.items()}
+        Train_N = {i:j for i,j in N_inter.items()}
 
     #
     #found = any("cpa_side" in str(item) for item in Train_P.keys())

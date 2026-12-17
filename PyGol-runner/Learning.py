@@ -15,6 +15,8 @@ bk_path = str(BASE_DIR / "bk_files" / "BK.pl")
 output_path = BASE_DIR / "bk_files" / "combined_BK.pl"
 output_path.parent.mkdir(parents=True, exist_ok=True)
 
+reduction_variable = False  # Set to True to enable reduction of bottom clauses.
+
 
 def example_path(kind, filename):
     return str(BASE_DIR / kind / filename)
@@ -49,7 +51,7 @@ neg_example = example_path("negative_examples", "take_action.pl")
 
 H, HS = learn_rules(
     facts, pos_example, neg_example, bk_path,
-    print_hs=False, print_h=False, seed_value=10
+    print_hs=False, print_h=False, seed_value=10, reduction=reduction_variable
 )
 pos_example_list = pygol.read_example(pos_example)
 neg_example_list = pygol.read_example(neg_example)
@@ -70,7 +72,7 @@ pos_example, neg_example = prepare_examples(
 )
 H = learn_rules_muti_label(
     facts, pos_example, neg_example, bk_path,
-    print_hs=False, print_h=False, seed_value=10, label_literal=1
+    print_hs=False, print_h=False, seed_value=10, label_literal=1, reduction=reduction_variable
 )
 print(f"Positive Examples: {len(pos_example)}")
 print(f"Negative Examples: {len(neg_example)}")
@@ -89,7 +91,7 @@ pos_example, neg_example = prepare_examples(
 )
 H = learn_rules_muti_label(
     facts, pos_example, neg_example, bk_path,
-    print_hs=False, print_h=False, seed_value=10
+    print_hs=False, print_h=False, seed_value=10, reduction=reduction_variable
 )
 print(f"Positive Examples: {len(pos_example)}")
 print(f"Negative Examples: {len(neg_example)}")
@@ -108,7 +110,7 @@ pos_example, neg_example = prepare_examples(
 )
 H = learn_rules_muti_label(
     facts, pos_example, neg_example, bk_path,
-    print_hs=False, print_h=False, seed_value=10
+    print_hs=False, print_h=False, seed_value=10, reduction=reduction_variable
 )
 pygol.evaluate_theory_prolog(H, str(output_path), pos_example, neg_example)
 save_rules("rules_resume.txt", H)
@@ -125,7 +127,7 @@ pos_example, neg_example = prepare_examples(
 )
 H = learn_rules_muti_label(
     facts, pos_example, neg_example, bk_path,
-    print_hs=False, print_h=False, seed_value=10
+    print_hs=False, print_h=False, seed_value=10, reduction=reduction_variable
 )
 pygol.evaluate_theory_prolog(H, str(output_path), pos_example, neg_example)
 #pygol.analysis_theory_examples(H, "bk_files/combined_BK.pl", pos_example, verbose=True)

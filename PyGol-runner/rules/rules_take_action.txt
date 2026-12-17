@@ -1,7 +1,6 @@
-take_action(A):-arc_overtaking(B,A),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_must_act).
-take_action(A):-arc_overtaking(B,A),port(A,B),duty(A,B,rule17_standon).
-take_action(A):-arc_overtaking(B,A),starboard(A,B),duty(A,B,rule17_standon).
-take_action(A):-astern(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule13_overtaking,rule17_standon_may_act).
-take_action(A):-close_quarters(A,B),duty(A,B,rule17_standon),encounter(A,B,rule15_crossing).
-take_action(A):-close_quarters_developing(A,B),duty(A,B,rule17_standon),encounter_and_conduct(A,B,rule15_crossing,rule17_standon_may_act).
-take_action(A):-duty(A,B,rule16_giveway).
+take_action(A):-ahead(A,B),close_quarters_developing(A,B),encounter(A,B,rule14_head_on).
+take_action(A):-ahead(A,B),encounter(A,B,rule14_head_on),range(A,B,very_far).
+take_action(A):-close_quarters(A,B).
+take_action(A):-close_quarters_developing(A,B),encounter(A,B,rule15_crossing),encounter_and_conduct(A,B,rule15_crossing,rule17_standon_may_act).
+take_action(A):-duty(A,B,rule16_giveway),encounter(A,B,rule15_crossing),range(A,B,far).
+take_action(A):-duty(A,B,rule16_giveway),encounter(A,B,rule15_crossing),range(A,B,middle).
