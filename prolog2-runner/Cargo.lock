@@ -434,10 +434,11 @@ dependencies = [
 
 [[package]]
 name = "prolog-squared"
-version = "1.7.0"
+version = "1.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "47733ce9b6a415923550f378906e58674a8acd9d0c68065e33e2a3d504f3bcbd"
+checksum = "909379a3ad670475f76878203f3a4118c6b38208ee2e0149ddd79a98e4edc680"
 dependencies = [
+ "chrono",
  "console",
  "fsize",
  "hashbrown",
@@ -451,6 +452,7 @@ dependencies = [
  "serde",
  "serde_json",
  "smallvec",
+ "thin-dst",
 ]
 
 [[package]]
@@ -672,6 +674,12 @@ name = "target-features"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c1bbb9f3c5c463a01705937a24fdabc5047929ac764b2d5b9cf681c1f5041ed5"
+
+[[package]]
+name = "thin-dst"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "db3c46be180f1af9673ebb27bc1235396f61ef6965b3fe0dbb2e624deb604f0e"
 
 [[package]]
 name = "unicode-ident"
