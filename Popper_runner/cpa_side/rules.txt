@@ -1,0 +1,7 @@
+cpa_side(A,B,port):- starboard_aft(A,B).
+cpa_side(A,B,port):- ample_time(A,B).
+cpa_side(A,B,starboard):- arc_overtaking(A,B).
+cpa_side(A,B,port):- port(A,B).
+cpa_side(A,B,port):- duty(A,B,rule16_giveway).
+cpa_side(A,B,starboard):- tcpa_ge(A,B,long).
+cpa_side(A,B,starboard):- close_quarters(A,B),astern(A,B).
