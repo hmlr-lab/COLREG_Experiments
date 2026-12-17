@@ -1,7 +1,15 @@
 head_pred(take_action,1).
-type(take_action,(vessel,)).
+type(take_action,(agent,)).
 max_vars(3).
 max_body(4).
+
+
+body_pred(encounter,3).
+body_pred(mutual_ahead,2).
+body_pred(encounter_and_conduct,4).
+body_pred(duty,3).
+body_pred(rule2_extremis,2).
+
 
 body_pred(sector,3).
 body_pred(range,3).
@@ -18,7 +26,21 @@ body_pred(port,2).
 body_pred(starboard,2).
 body_pred(forward,2).
 body_pred(aft,2).
+body_pred(port_beam).
+body_pred(starboard_beam).
+body_pred(ahead).
+body_pred(astern).
 
+
+body_pred(collision_risk,2).
+body_pred(close_quarters_developing,2).
+body_pred(close_quarters,2).
+
+body_pred(dcpa_unacceptable,2).
+body_pred(dcpa_acceptable,2).
+body_pred(tcpa_closing,2).
+body_pred(actionable_range,2).
+body_pred(ample_time,2).
 
 body_pred(less_and_adjacent,2).
 body_pred(less_than,2).
@@ -44,42 +66,31 @@ body_pred(tcpa_ge,3).
 body_pred(tcpa_lt,3).
 body_pred(tcpa_le,3).
 
-body_pred(dcpa_unacceptable,2).
-body_pred(dcpa_acceptable,2).
-body_pred(tcpa_closing,2).
-body_pred(actionable_range,2).
-body_pred(ample_time,2).
-
-body_pred(collision_risk,2).
-body_pred(close_quarters_developing,2).
-body_pred(close_quarters,2).
-body_pred(encounter,3).
-body_pred(mutual_ahead,2).
-body_pred(encounter_and_conduct,4).
-body_pred(duty,3).
-body_pred(rule2_extremis,2).
 
 
 
-type(sector,(vessel,vessel,sector_value)).
-type(range,(vessel,vessel,range_value)).
-type(dcpa,(vessel,vessel,dcpa_value)).
-type(tcpa,(vessel,vessel,tcpa_value)).
-type(arc_overtaking,(vessel,vessel)).
+type(sector,(agent,vessel,sector_value)).
+% type(range,(agent,vessel,range_value)).
+% type(dcpa,(agent,vessel,dcpa_value)).
+% type(tcpa,(agent,vessel,tcpa_value)).
+type(arc_overtaking,(agent,vessel)).
 
-type(port_forward,(vessel,vessel)).
-type(port_aft,(vessel,vessel)).
-type(starboard_forward,(vessel,vessel)).
-type(starboard_aft,(vessel,vessel)).
-type(port,(vessel,vessel)).
-type(starboard,(vessel,vessel)).
-type(forward,(vessel,vessel)).
-type(aft,(vessel,vessel)).
+type(port_forward,(agent,vessel)).
+type(port_aft,(agent,vessel)).
+type(starboard_forward,(agent,vessel)).
+type(starboard_aft,(agent,vessel)).
+type(port,(agent,vessel)).
+type(starboard,(agent,vessel)).
+type(forward,(agent,vessel)).
+type(aft,(agent,vessel)).
+type(port_beam, (agent, vessel)).
+type(starboard_beam, (agent, vessel)).
+type(astern, (agent, vessel)).
+type(ahead, (agent, vessel)).
 
-type(sector,(vessel,vessel,sector_value)).
-type(range,(vessel,vessel,order_value)).
-type(dcpa,(vessel,vessel,order_value)).
-type(tcpa,(vessel,vessel,order_value)).
+type(range,(agent,vessel,order_value)).
+type(dcpa,(agent,vessel,order_value)).
+type(tcpa,(agent,vessel,order_value)).
 
 type(less_and_adjacent,(order_value,order_value)).
 type(less_than,(order_value,order_value)).
@@ -87,35 +98,43 @@ type(greater_than,(order_value,order_value)).
 type(less_or_equal,(order_value,order_value)).
 type(greater_or_equal,(order_value,order_value)).
 
-type(range_gt,(vessel,vessel,order_value)).
-type(range_ge,(vessel,vessel,order_value)).
-type(range_lt,(vessel,vessel,order_value)).
-type(range_le,(vessel,vessel,order_value)).
+type(range_gt,(agent,vessel,order_value)).
+type(range_ge,(agent,vessel,order_value)).
+type(range_lt,(agent,vessel,order_value)).
+type(range_le,(agent,vessel,order_value)).
 
-type(dcpa_gt,(vessel,vessel,order_value)).
-type(dcpa_ge,(vessel,vessel,order_value)).
-type(dcpa_lt,(vessel,vessel,order_value)).
-type(dcpa_le,(vessel,vessel,order_value)).
+type(dcpa_gt,(agent,vessel,order_value)).
+type(dcpa_ge,(agent,vessel,order_value)).
+type(dcpa_lt,(agent,vessel,order_value)).
+type(dcpa_le,(agent,vessel,order_value)).
 
-type(tcpa_gt,(vessel,vessel,order_value)).
-type(tcpa_ge,(vessel,vessel,order_value)).
-type(tcpa_lt,(vessel,vessel,order_value)).
-type(tcpa_le,(vessel,vessel,order_value)).
+type(tcpa_gt,(agent,vessel,order_value)).
+type(tcpa_ge,(agent,vessel,order_value)).
+type(tcpa_lt,(agent,vessel,order_value)).
+type(tcpa_le,(agent,vessel,order_value)).
 
-type(dcpa_unacceptable,(vessel,vessel)).
-type(dcpa_acceptable,(vessel,vessel)).
-type(tcpa_closing,(vessel,vessel)).
-type(actionable_range,(vessel,vessel)).
-type(ample_time,(vessel,vessel)).
+type(dcpa_unacceptable,(agent,vessel)).
+type(dcpa_acceptable,(agent,vessel)).
+type(tcpa_closing,(agent,vessel)).
+type(actionable_range,(agent,vessel)).
+type(ample_time,(agent,vessel)).
 
-type(collision_risk,(vessel,vessel)).
-type(close_quarters_developing,(vessel,vessel)).
-type(close_quarters,(vessel,vessel)).
-type(encounter,(vessel,vessel,encounter_rule)).
-type(mutual_ahead,(vessel,vessel)).
-type(encounter_and_conduct,(vessel,vessel,encounter_rule,conduct_rule)).
-type(duty,(vessel,vessel,duty_rule)).
-type(rule2_extremis,(vessel,vessel)).
+type(collision_risk,(agent,vessel)).
+type(close_quarters_developing,(agent,vessel)).
+type(close_quarters,(agent,vessel)).
+type(encounter,(agent,vessel,encounter_rule)).
+type(mutual_ahead,(agent,vessel)).
+type(encounter_and_conduct,(agent,vessel,encounter_rule,conduct_rule)).
+type(duty,(agent,vessel,duty_rule)).
+type(rule2_extremis,(agent,vessel)).
 
 
-magic_value(duty_rule).
+magic_value_type(duty_rule).
+magic_value_type(encounter_rule).
+magic_value_type(conduct_rule).
+
+magic_value_type(sector_value).
+% magic_value_type(range_value).
+% magic_value_type(dcpa_value).
+% magic_value_type(tcpa_value).
+magic_value_type(order_value).
