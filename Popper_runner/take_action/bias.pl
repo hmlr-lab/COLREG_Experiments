@@ -26,10 +26,10 @@ body_pred(port,2).
 body_pred(starboard,2).
 body_pred(forward,2).
 body_pred(aft,2).
-body_pred(port_beam).
-body_pred(starboard_beam).
-body_pred(ahead).
-body_pred(astern).
+body_pred(port_beam,2).
+body_pred(starboard_beam,2).
+body_pred(ahead,2).
+body_pred(astern,2).
 
 
 body_pred(collision_risk,2).

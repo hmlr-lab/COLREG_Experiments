@@ -1,0 +1,2 @@
+take_action(A):- dcpa_unacceptable(A,C),tcpa_le(A,C,short).
+take_action(A):- ample_time(A,C),duty(A,C,rule16_giveway).
